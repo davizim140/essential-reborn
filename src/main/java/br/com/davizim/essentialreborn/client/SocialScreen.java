@@ -65,12 +65,18 @@ public final class SocialScreen extends Screen {
                 int y = 226 + i * 32;
                 this.addRenderableWidget(
                     Button.builder(Component.literal(friend.isBlocked() ? "Desbloq." : "Bloquear"),
-                        ignored -> LocalFriendStore.get().setBlocked(friend.getId(), !friend.isBlocked()))
+                        ignored -> {
+                            LocalFriendStore.get().setBlocked(friend.getId(), !friend.isBlocked());
+                            this.minecraft.setScreenAndShow(new SocialScreen(SocialTab.FRIENDS));
+                        })
                         .bounds(this.width / 2 + 38, y, 76, 20).build()
                 );
                 this.addRenderableWidget(
                     Button.builder(Component.literal("Remover"),
-                        ignored -> LocalFriendStore.get().removeFriend(friend.getId()))
+                        ignored -> {
+                            LocalFriendStore.get().removeFriend(friend.getId());
+                            this.minecraft.setScreenAndShow(new SocialScreen(SocialTab.FRIENDS));
+                        })
                         .bounds(this.width / 2 + 118, y, 70, 20).build()
                 );
             }
@@ -81,8 +87,8 @@ public final class SocialScreen extends Screen {
             for (int i = 0; i < Math.min(contacts.size(), 5); i++) {
                 LocalFriendStore.FriendEntry friend = contacts.get(i);
                 String state = friend.isBlocked() ? " [bloqueado]" : "";
-                graphics.drawString(this.font, Component.literal(friend.getDisplayName() + state),
-                    this.width / 2 - 180, 232 + i * 32, 0xFFFFFFFF);
+                graphics.centeredText(this.font, Component.literal(friend.getDisplayName() + state),
+                    this.width / 2 - 90, 232 + i * 32, 0xFFFFFFFF);
             }
             graphics.centeredText(this.font, Component.literal(friendMessage),
                 this.width / 2, 410, 0xFF9FE3B0);
