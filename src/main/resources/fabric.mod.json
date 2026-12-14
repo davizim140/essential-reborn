@@ -12,9 +12,8 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "br.com.davizim.essentialreborn.EssentialReborn"
-    ]
+    "main": ["br.com.davizim.essentialreborn.EssentialReborn"],
+    "client": ["br.com.davizim.essentialreborn.client.EssentialRebornClient"]
   },
   "depends": {
     "fabricloader": ">=${loader_version}",
