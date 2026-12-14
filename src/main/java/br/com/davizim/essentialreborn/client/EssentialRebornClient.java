@@ -6,17 +6,17 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public final class EssentialRebornClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
-        ResourceLocation.fromNamespaceAndPath("essential_reborn", "social")
+        Identifier.fromNamespaceAndPath("essential_reborn", "social")
     );
 
     private static final KeyMapping OPEN_SOCIAL = KeyMappingHelper.registerKeyMapping(
         new KeyMapping(
             "key.essential_reborn.open_social",
-            InputConstants.Type.KEYSYM,
+            InputConstants.Type.KEYBOARD,
             InputConstants.KEY_O,
             CATEGORY
         )
