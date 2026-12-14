@@ -9,24 +9,26 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 public final class EssentialRebornClient implements ClientModInitializer {
-    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
-        Identifier.fromNamespaceAndPath("essential_reborn", "social")
-    );
-
-    private static final KeyMapping OPEN_SOCIAL = KeyMappingHelper.registerKeyMapping(
-        new KeyMapping(
-            "key.essential_reborn.open_social",
-            InputConstants.Type.KEYBOARD,
-            InputConstants.KEY_O,
-            CATEGORY
-        )
-    );
+    private static KeyMapping openSocial;
 
     @Override
     public void onInitializeClient() {
+        KeyMapping.Category category = KeyMapping.Category.register(
+            Identifier.fromNamespaceAndPath("essential_reborn", "social")
+        );
+
+        openSocial = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping(
+                "key.essential_reborn.open_social",
+                InputConstants.Type.KEYSYM,
+                InputConstants.KEY_O,
+                category
+            )
+        );
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (OPEN_SOCIAL.consumeClick()) {
-                if (client.player != null && client.gui.screen() == null) {
+            while (openSocial.consumeClick()) {
+                if (client.gui.screen() == null) {
                     client.setScreenAndShow(new SocialScreen());
                 }
             }
