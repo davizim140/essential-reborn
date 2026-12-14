@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class EssentialRebornClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
-        ResourceLocation.fromNamespaceAndPath("essential_reborn", "main")
+        ResourceLocation.fromNamespaceAndPath("essential_reborn", "social")
     );
 
     private static final KeyMapping OPEN_SOCIAL = KeyMappingHelper.registerKeyMapping(
