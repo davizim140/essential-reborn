@@ -82,20 +82,7 @@ public final class SocialScreen extends Screen {
             }
         }
 
-        if (this.activeTab == SocialTab.FRIENDS) {
-            List<LocalFriendStore.FriendEntry> contacts = LocalFriendStore.get().getFriends();
-            for (int i = 0; i < Math.min(contacts.size(), 5); i++) {
-                LocalFriendStore.FriendEntry friend = contacts.get(i);
-                String state = friend.isBlocked() ? " [bloqueado]" : "";
-                graphics.centeredText(this.font, Component.literal(friend.getDisplayName() + state),
-                    this.width / 2 - 90, 232 + i * 32, 0xFFFFFFFF);
-            }
-            graphics.centeredText(this.font, Component.literal(friendMessage),
-                this.width / 2, 410, 0xFF9FE3B0);
-            graphics.centeredText(this.font,
-                Component.literal("Contatos offline neste computador; ainda não são amigos online."),
-                this.width / 2, 428, 0xFFFFD479);
-        } else if (this.activeTab == SocialTab.PROFILE) {
+        if (this.activeTab == SocialTab.PROFILE) {
             LocalProfileStore profile = LocalProfileStore.get();
             this.displayNameInput = new EditBox(
                 this.font, this.width / 2 - 100, 164, 200, 20,
@@ -141,7 +128,20 @@ public final class SocialScreen extends Screen {
             140,
             0xFFB8C2D1
         );
-        if (this.activeTab == SocialTab.PROFILE) {
+        if (this.activeTab == SocialTab.FRIENDS) {
+            List<LocalFriendStore.FriendEntry> contacts = LocalFriendStore.get().getFriends();
+            for (int i = 0; i < Math.min(contacts.size(), 5); i++) {
+                LocalFriendStore.FriendEntry friend = contacts.get(i);
+                String state = friend.isBlocked() ? " [bloqueado]" : "";
+                graphics.centeredText(this.font, Component.literal(friend.getDisplayName() + state),
+                    this.width / 2 - 90, 232 + i * 32, 0xFFFFFFFF);
+            }
+            graphics.centeredText(this.font, Component.literal(this.friendMessage),
+                this.width / 2, 410, 0xFF9FE3B0);
+            graphics.centeredText(this.font,
+                Component.literal("Contatos offline neste computador; ainda não são amigos online."),
+                this.width / 2, 428, 0xFFFFD479);
+        } else if (this.activeTab == SocialTab.PROFILE) {
             LocalProfileStore profile = LocalProfileStore.get();
             graphics.centeredText(this.font, Component.literal("ID próprio: " + profile.getProfileId()),
                 this.width / 2, 220, 0xFFB8C2D1);
@@ -150,7 +150,7 @@ public final class SocialScreen extends Screen {
             graphics.centeredText(this.font,
                 Component.literal("O nome e o ID ficam salvos somente neste computador."),
                 this.width / 2, 258, 0xFFB8C2D1);
-        } else {
+        } else if (this.activeTab != SocialTab.FRIENDS) {
             graphics.centeredText(
                 this.font,
                 Component.literal("As abas já navegam; contas, sincronização e mensagens serão implementadas nas próximas etapas."),
