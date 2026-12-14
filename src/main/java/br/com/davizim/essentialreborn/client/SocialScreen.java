@@ -2,11 +2,14 @@ package br.com.davizim.essentialreborn.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class SocialScreen extends Screen {
     private final SocialTab activeTab;
+    private EditBox displayNameInput;
+    private String profileMessage = "";
 
     public SocialScreen() {
         this(SocialTab.FRIENDS);
@@ -32,6 +35,26 @@ public final class SocialScreen extends Screen {
                 ignored -> this.minecraft.setScreenAndShow(new SocialScreen(tab))
             ).bounds(x, 68, tabWidth, 20).build();
             this.addRenderableWidget(button);
+        }
+
+        if (this.activeTab == SocialTab.PROFILE) {
+            LocalProfileStore profile = LocalProfileStore.get();
+            this.displayNameInput = new EditBox(
+                this.font, this.width / 2 - 100, 164, 200, 20,
+                Component.literal("Nome de exibição")
+            );
+            this.displayNameInput.setMaxLength(24);
+            this.displayNameInput.setValue(profile.getDisplayName());
+            this.addRenderableWidget(this.displayNameInput);
+
+            this.addRenderableWidget(
+                Button.builder(Component.literal("Salvar nome"), ignored -> {
+                    boolean saved = LocalProfileStore.get().setDisplayName(this.displayNameInput.getValue());
+                    this.profileMessage = saved
+                        ? "Nome salvo neste computador."
+                        : "Nome inválido ou não foi possível salvar.";
+                }).bounds(this.width / 2 - 60, 190, 120, 20).build()
+            );
         }
 
         this.addRenderableWidget(
@@ -62,13 +85,21 @@ public final class SocialScreen extends Screen {
         );
         if (this.activeTab == SocialTab.PROFILE) {
             LocalProfileStore profile = LocalProfileStore.get();
-            graphics.centeredText(this.font, Component.literal("Nome: " + profile.getDisplayName()),
-                this.width / 2, 164, 0xFFFFFFFF);
-            graphics.centeredText(this.font, Component.literal("ID: " + profile.getProfileId()),
-                this.width / 2, 182, 0xFFB8C2D1);
+            graphics.centeredText(this.font, Component.literal("ID próprio: " + profile.getProfileId()),
+                this.width / 2, 220, 0xFFB8C2D1);
+            graphics.centeredText(this.font, Component.literal(this.profileMessage),
+                this.width / 2, 240, 0xFF9FE3B0);
             graphics.centeredText(this.font,
-                Component.literal("Salvo em config/essential-reborn/profile.properties"),
-                this.width / 2, 200, 0xFFB8C2D1);
+                Component.literal("O nome e o ID ficam salvos somente neste computador."),
+                this.width / 2, 258, 0xFFB8C2D1);
+        } else {
+            graphics.centeredText(
+                this.font,
+                Component.literal("As abas já navegam; contas, sincronização e mensagens serão implementadas nas próximas etapas."),
+                this.width / 2,
+                190,
+                0xFFB8C2D1
+            );
         }
         graphics.centeredText(
             this.font,
@@ -76,13 +107,6 @@ public final class SocialScreen extends Screen {
             this.width / 2,
             224,
             0xFFFFD479
-        );
-        graphics.centeredText(
-            this.font,
-            Component.literal("As abas já navegam; contas, sincronização e mensagens serão implementadas nas próximas etapas."),
-            this.width / 2,
-            190,
-            0xFFB8C2D1
         );
     }
 
