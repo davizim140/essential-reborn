@@ -6,14 +6,14 @@ Essential Reborn is a clean-room project. It does not reuse Essential Mod code, 
 
 ## Current status
 
-**Milestone 0.1.0 — project bootstrap**
+**Milestone 0.2.0 — first social interface**
 
 - [x] Fabric/Loom project structure
 - [x] Minecraft 26.4 and Java 25 configuration
 - [x] Mod metadata and main entrypoint
 - [x] Initial `/essentialreborn`, `/essentialreborn help`, and `/essentialreborn status` commands
-- [ ] CI build verification
-- [ ] In-game social screen
+- [ ] CI build verification for the social interface
+- [x] In-game social screen with Friends, Invites, Chat and Cosmetics tabs
 - [ ] Local profile and settings
 - [ ] Friends and presence service
 - [ ] Private and group chat
@@ -21,7 +21,7 @@ Essential Reborn is a clean-room project. It does not reuse Essential Mod code, 
 - [ ] Cosmetics and emotes
 - [ ] Screenshot sharing
 
-The current bootstrap is not feature-complete and does not yet provide online multiplayer or an account system.
+The current build includes a navigable local social interface (press **O** in a world). Its tabs are UI foundations only: friends, invitations, chat, accounts, synchronization and cosmetics are not connected to an online service yet.
 
 ## Requirements
 
