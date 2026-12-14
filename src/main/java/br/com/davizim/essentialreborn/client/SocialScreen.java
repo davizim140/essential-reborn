@@ -6,9 +6,13 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
+import java.util.List;
+
 public final class SocialScreen extends Screen {
     private final SocialTab activeTab;
     private EditBox displayNameInput;
+    private EditBox friendNameInput;
+    private String friendMessage = "";
     private String profileMessage = "";
 
     public SocialScreen() {
@@ -37,7 +41,55 @@ public final class SocialScreen extends Screen {
             this.addRenderableWidget(button);
         }
 
-        if (this.activeTab == SocialTab.PROFILE) {
+        if (this.activeTab == SocialTab.FRIENDS) {
+            this.friendNameInput = new EditBox(
+                this.font, this.width / 2 - 100, 164, 200, 20,
+                Component.literal("Nome do contato")
+            );
+            this.friendNameInput.setMaxLength(24);
+            this.addRenderableWidget(this.friendNameInput);
+            this.addRenderableWidget(
+                Button.builder(Component.literal("Adicionar"), ignored -> {
+                    boolean added = LocalFriendStore.get().addFriend(this.friendNameInput.getValue());
+                    this.friendMessage = added
+                        ? "Contato salvo localmente."
+                        : "Nome inválido ou contato já existe.";
+                    if (added) this.friendNameInput.setValue("");
+                }).bounds(this.width / 2 - 45, 190, 90, 20).build()
+            );
+
+            List<LocalFriendStore.FriendEntry> contacts = LocalFriendStore.get().getFriends();
+            int visible = Math.min(contacts.size(), 5);
+            for (int i = 0; i < visible; i++) {
+                LocalFriendStore.FriendEntry friend = contacts.get(i);
+                int y = 226 + i * 32;
+                this.addRenderableWidget(
+                    Button.builder(Component.literal(friend.isBlocked() ? "Desbloq." : "Bloquear"),
+                        ignored -> LocalFriendStore.get().setBlocked(friend.getId(), !friend.isBlocked()))
+                        .bounds(this.width / 2 + 38, y, 76, 20).build()
+                );
+                this.addRenderableWidget(
+                    Button.builder(Component.literal("Remover"),
+                        ignored -> LocalFriendStore.get().removeFriend(friend.getId()))
+                        .bounds(this.width / 2 + 118, y, 70, 20).build()
+                );
+            }
+        }
+
+        if (this.activeTab == SocialTab.FRIENDS) {
+            List<LocalFriendStore.FriendEntry> contacts = LocalFriendStore.get().getFriends();
+            for (int i = 0; i < Math.min(contacts.size(), 5); i++) {
+                LocalFriendStore.FriendEntry friend = contacts.get(i);
+                String state = friend.isBlocked() ? " [bloqueado]" : "";
+                graphics.drawString(this.font, Component.literal(friend.getDisplayName() + state),
+                    this.width / 2 - 180, 232 + i * 32, 0xFFFFFFFF);
+            }
+            graphics.centeredText(this.font, Component.literal(friendMessage),
+                this.width / 2, 410, 0xFF9FE3B0);
+            graphics.centeredText(this.font,
+                Component.literal("Contatos offline neste computador; ainda não são amigos online."),
+                this.width / 2, 428, 0xFFFFD479);
+        } else if (this.activeTab == SocialTab.PROFILE) {
             LocalProfileStore profile = LocalProfileStore.get();
             this.displayNameInput = new EditBox(
                 this.font, this.width / 2 - 100, 164, 200, 20,
