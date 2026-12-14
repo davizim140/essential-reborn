@@ -19,7 +19,7 @@ public final class SocialScreen extends Screen {
 
     @Override
     protected void init() {
-        int tabWidth = 88;
+        int tabWidth = 82;
         int gap = 6;
         int totalWidth = tabWidth * SocialTab.values().length + gap * (SocialTab.values().length - 1);
         int left = (this.width - totalWidth) / 2;
@@ -60,11 +60,21 @@ public final class SocialScreen extends Screen {
             140,
             0xFFB8C2D1
         );
+        if (this.activeTab == SocialTab.PROFILE) {
+            LocalProfileStore profile = LocalProfileStore.get();
+            graphics.centeredText(this.font, Component.literal("Nome: " + profile.getDisplayName()),
+                this.width / 2, 164, 0xFFFFFFFF);
+            graphics.centeredText(this.font, Component.literal("ID: " + profile.getProfileId()),
+                this.width / 2, 182, 0xFFB8C2D1);
+            graphics.centeredText(this.font,
+                Component.literal("Salvo em config/essential-reborn/profile.properties"),
+                this.width / 2, 200, 0xFFB8C2D1);
+        }
         graphics.centeredText(
             this.font,
-            Component.literal("Status: interface local — serviço online ainda não conectado"),
+            Component.literal("Status: perfil local — serviço online ainda não conectado"),
             this.width / 2,
-            174,
+            224,
             0xFFFFD479
         );
         graphics.centeredText(
@@ -96,6 +106,11 @@ public final class SocialScreen extends Screen {
             "Cosméticos",
             "Seu visual",
             "Cosméticos próprios e emotes serão gerenciados nesta área."
+        ),
+        PROFILE(
+            "Perfil",
+            "Seu perfil Essential Reborn",
+            "Identidade local independente da conta Minecraft."
         );
 
         private final String label;
