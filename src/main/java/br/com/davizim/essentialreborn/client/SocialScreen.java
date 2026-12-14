@@ -101,13 +101,15 @@ public final class SocialScreen extends Screen {
                 0xFFB8C2D1
             );
         }
-        graphics.centeredText(
-            this.font,
-            Component.literal("Status: perfil local — serviço online ainda não conectado"),
-            this.width / 2,
-            224,
-            0xFFFFD479
-        );
+        if (this.activeTab != SocialTab.PROFILE) {
+            graphics.centeredText(
+                this.font,
+                Component.literal("Status: interface local — serviço online ainda não conectado"),
+                this.width / 2,
+                224,
+                0xFFFFD479
+            );
+        }
     }
 
     private enum SocialTab {
