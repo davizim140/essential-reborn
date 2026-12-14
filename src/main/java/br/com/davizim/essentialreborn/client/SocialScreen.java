@@ -153,7 +153,7 @@ public final class SocialScreen extends Screen {
                 0xFFB8C2D1
             );
         }
-        if (this.activeTab != SocialTab.PROFILE) {
+        if (this.activeTab != SocialTab.PROFILE && this.activeTab != SocialTab.FRIENDS) {
             graphics.centeredText(
                 this.font,
                 Component.literal("Status: interface local — serviço online ainda não conectado"),
